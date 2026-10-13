@@ -1,0 +1,18 @@
+From: "GitHub Security" <no-reply@github.com>
+To: user@proton.me
+Subject: [GitHub] A new personal access token was added to your account
+Return-Path: <noreply@github.com>
+Authentication-Results: mx.proton.me; dkim=pass header.d=github.com; spf=pass
+Received: from github.com (140.82.112.3) by mx.proton.me with SMTP id test02; Mon, 12 Oct 2026 04:30:00 -0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Hi @BlueSilverX4,
+
+A new personal access token (NIST-SOC-Automation-Token) was added to your account on October 12, 2026 at 04:30 UTC.
+
+If you initiated this action, no further steps are required. If you did not add this token, please secure your account immediately:
+https://github.com/settings/tokens
+
+Thanks,
+The GitHub Team

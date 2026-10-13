@@ -1,0 +1,20 @@
+From: "Proton Support Team" <security-alerts@protonmail-secure-portal.com>
+To: user@proton.me
+Subject: URGENT: Verify your Proton account or face suspension
+Return-Path: <bounces@evil-sender-relay.net>
+Authentication-Results: mx.proton.me; dkim=fail header.d=protonmail-secure-portal.com; spf=fail
+Received: from mail.evil-sender-relay.net (192.0.2.14) by mx.proton.me with SMTP id test01; Mon, 12 Oct 2026 05:00:00 -0400
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Proton User,
+
+We noticed unusual login attempts on your account. To prevent permanent suspension, you must verify your identity immediately within 24 hours.
+
+Please click the secure link below to confirm your credentials:
+https://proton-secure-login-verify.com/auth/login?token=xyz987
+
+Failure to do so will result in account termination.
+
+Sincerely,
+Proton Security Team
