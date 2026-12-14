@@ -3,7 +3,7 @@
 ![Grid Shield Analytics](docs/dashboards/grid_shield_visualize_time.png)
 
 ## Overview
-
+ 
 **Operation GRID-SHIELD** is a hybrid threat-detection and automated-remediation lab inspired by the visual aesthetic of *TRON*.
 
 The project combines **Wazuh SIEM**, **Ansible Automation**, and **Wazuh Active Response** to detect network-based attacks, correlate security telemetry, and dynamically contain identified threats.
