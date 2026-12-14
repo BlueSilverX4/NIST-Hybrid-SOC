@@ -1,5 +1,6 @@
 # Operation PhishShield: Automated End-to-End Phishing Telemetry & SIEM Pipeline
 
+
 ## 📌 Executive Summary
 Operation PhishShield is an engineered, hardware-based defensive security project demonstrating an end-to-end telemetry pipeline for detecting and analyzing phishing threats. The architecture simulates a targeted credential-harvesting phishing attack, tracks local directory modifications via automated security agents, ships data over a credential-secured HTTPS connection into a local SIEM cluster, and visualizes live threat metrics on a centralized SOC analyst dashboard.
 
