@@ -14,6 +14,7 @@ The lab simulates an adversary attempting to:
 
 The investigation then identifies the authentication and privilege-related telemetry written to the system's persistent authentication logs.
 
+
 ---
 
 ## 🛠️ Toolset & Environment
