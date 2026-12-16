@@ -1,5 +1,7 @@
 # 🛡️ Snort 3 IDS — Custom Signature & Network Monitoring Lab
 
+
+
 ## 📋 Project Overview
 
 This project demonstrates the deployment and validation of **Snort 3** as an Intrusion Detection System (IDS) on a Linux environment.
