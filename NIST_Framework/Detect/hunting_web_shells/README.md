@@ -1,5 +1,6 @@
 # Project: Operation Volatile Mirage 🌫️
 
+
 ## 📌 Incident Overview
 
 During a routine security assessment of a localized web infrastructure hosting **Damn Vulnerable Web Application (DVWA)**, anomalous runtime behaviors and suspicious process creation events were detected on the backend web server.
