@@ -1,5 +1,6 @@
 # Project: Operation Crimson Echo 🩸
 
+
 ## 📌 Incident Overview
 
 During a routine host security inspection of a critical Linux deployment, an unauthorized modification was detected within the system's scheduling infrastructure. Further investigation revealed the presence of a malicious cron-based persistence mechanism designed to maintain recurring execution privileges on the compromised host.
