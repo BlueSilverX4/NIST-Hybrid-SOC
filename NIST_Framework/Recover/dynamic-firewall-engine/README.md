@@ -1,4 +1,4 @@
-# Dynam# 🛡️ Dynamic Threat-Response Firewall Engine
+# 🛡️ Dynamic Threat-Response Firewall Engine
 
 ## Automated Incident Containment & Security Recovery Automation
 
