@@ -1,0 +1,30 @@
+# Virtual environments (root + nested)
+.venv/
+venv/
+**/venv/
+**/.venv/
+
+# Byte-compiled Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets (root + src)
+.env
+.env.*
+!.env.example
+src/.env
+
+# Local databases & runtime logs
+data/*.db
+data/*.sqlite*
+logs/*
+!logs/.gitkeep
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
