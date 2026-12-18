@@ -1,0 +1,25 @@
+# Virtual environments & uv
+.venv/
+venv/
+.uv/
+
+# Byte-compiled Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Generated outputs & raw test artifacts (keep if intentionally small/sanitized)
+output/
+artifacts/*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
