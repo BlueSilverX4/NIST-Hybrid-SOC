@@ -1,0 +1,16 @@
+DigiPolice-SOC v2
+
+Archived:
+August 2026
+
+Location:
+NIST Framework - Detect
+
+Status:
+Release Candidate
+
+Prepared for:
+Blue Buster backup synchronization
+
+Planned GitHub deployment:
+August 13, 2026

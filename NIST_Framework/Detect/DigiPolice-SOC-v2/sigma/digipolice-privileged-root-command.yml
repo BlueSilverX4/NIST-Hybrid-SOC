@@ -1,0 +1,42 @@
+title: DigiPolice - Privileged Root Command Execution
+
+id: 8ef91dc0-34c2-47cf-a001-digipolice100001
+
+status: experimental
+
+description: |
+  Detects privileged command execution through sudo resulting in root-level access.
+  This detection identifies potential privilege escalation activity where a user executes
+  commands as root.
+
+author: Brandon Gregg
+
+date: 2026-08-01
+
+references:
+  - https://github.com/SigmaHQ/sigma
+
+logsource:
+  product: linux
+  service: auth
+
+detection:
+
+  selection:
+    program: sudo
+    dstuser: root
+
+  condition: selection
+
+falsepositives:
+  - Legitimate administrative activity
+  - System maintenance
+  - Authorized troubleshooting
+
+level: high
+
+tags:
+  - attack.privilege_escalation
+  - attack.t1548.003
+  - attack.execution
+  - digipolice

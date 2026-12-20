@@ -1,0 +1,400 @@
+# DigiPolice-SOC v2 Build Journal
+
+**Project:** DigiPolice-SOC v2
+
+**Author:** Brandon Gregg
+
+**Platform:** Kali Purple
+
+**Purpose:** Enterprise-Inspired Security Operations Center (SOC)
+
+---
+
+# Introduction
+
+This journal documents the complete build process for DigiPolice-SOC v2.
+
+Rather than simply presenting the finished environment, this document records the engineering decisions, troubleshooting process, deployment milestones, validation steps, and lessons learned while building a functional Security Operations Center (SOC) using open-source security technologies.
+
+The project emphasizes practical Blue Team operations including SIEM deployment, log aggregation, threat hunting, endpoint monitoring, and dashboard development.
+
+---
+
+# Project Objectives
+
+The primary goals of this project were to:
+
+- Build an enterprise-inspired SOC on Kali Purple
+- Deploy Wazuh as the primary SIEM platform
+- Integrate Grafana, Loki, and Grafana Alloy
+- Centralize endpoint and network telemetry
+- Create reusable threat hunting dashboards
+- Practice incident investigation workflows
+- Produce professional portfolio documentation
+
+---
+
+# Environment
+
+## Operating System
+
+- Kali Purple
+
+## Hardware
+
+- AMD E2-1800 APU
+- 2 CPU Cores
+- Limited RAM
+
+The limited hardware required careful optimization throughout the deployment.
+
+---
+
+# Phase 1 – Repository Initialization
+
+Status: Complete ✅
+
+Completed:
+
+- Created DigiPolice-SOC-v2 repository
+- Organized documentation structure
+- Created screenshots directory
+- Added changelog
+- Added build journal
+- Initialized Git repository
+
+Repository layout established:
+
+```
+assets/
+configs/
+docs/
+grafana/
+logs/
+rules/
+scripts/
+screenshots/
+sigma/
+wazuh-docker/
+```
+
+Lessons Learned
+
+A well-organized repository significantly improves maintainability and portfolio presentation.
+
+---
+
+# Phase 2 – Wazuh Deployment
+
+Status: Complete ✅
+
+Objectives
+
+- Deploy Wazuh Manager
+- Deploy Wazuh Indexer
+- Deploy Wazuh Dashboard
+- Register Local Agent
+
+Initial Approach
+
+The deployment began using the official Wazuh Docker repository.
+
+Repository successfully cloned.
+
+Docker environment verified.
+
+Docker Compose validated.
+
+---
+
+# Major Issue
+
+The Wazuh certificate generation container failed during deployment.
+
+Error:
+
+CPU does not support x86-64-v2
+
+Cause
+
+The AMD E2-1800 processor lacks the x86-64-v2 instruction set required by the container image.
+
+Resolution
+
+Instead of abandoning the project, the deployment strategy changed to native Wazuh services.
+
+Outcome
+
+Native deployment proved significantly more stable for the available hardware.
+
+---
+
+# Phase 3 – Wazuh Recovery
+
+Status: Complete ✅
+
+Several services initially failed to start correctly.
+
+Problems encountered
+
+- authd failed
+- Docker port conflicts
+- Existing services occupying required ports
+- Configuration validation issues
+
+Resolution
+
+- Identified conflicting processes
+- Removed Docker conflicts
+- Restarted native services
+- Verified service health
+
+Validation
+
+✅ Wazuh Manager
+
+✅ Wazuh Indexer
+
+✅ Wazuh Dashboard
+
+✅ Filebeat
+
+✅ Local Agent
+
+---
+
+# Phase 4 – Grafana Integration
+
+Status: Complete ✅
+
+Objectives
+
+- Deploy Grafana
+- Connect Loki
+- Validate dashboards
+
+Completed
+
+- Grafana operational
+- Loki connected
+- Data source configured
+- Dashboard validation completed
+
+---
+
+# Phase 5 – Alloy Log Pipeline
+
+Status: Complete ✅
+
+Objectives
+
+Collect logs from:
+
+- Wazuh
+- Zeek
+- Linux host
+
+Pipeline
+
+```
+Logs
+
+↓
+
+Grafana Alloy
+
+↓
+
+Loki
+
+↓
+
+Grafana
+```
+
+Several Alloy configuration files were created including:
+
+- loki.alloy
+- wazuh.alloy
+- zeek.alloy
+
+Lessons Learned
+
+Breaking Alloy into modular configuration files greatly simplified troubleshooting and future expansion.
+
+---
+
+# Phase 6 – Wazuh Alert Collection
+
+Status: Complete ✅
+
+Collected telemetry included:
+
+- Authentication Events
+- PAM Events
+- sudo Activity
+- Privilege Escalation
+- Security Configuration Assessment
+
+Labels extracted
+
+- Agent
+- Rule ID
+- Rule Level
+- Decoder
+- Location
+
+Validation
+
+Loki successfully ingested Wazuh alerts.
+
+---
+
+# Phase 7 – Grafana Dashboard Development
+
+Status: Complete ✅
+
+Created dashboards including:
+
+- Successful Authentication Events
+- Session Closed Events
+- Successful sudo Activity
+- Authentication Timeline
+- Authentication Event Log
+- Root Activity
+- Privileged Commands
+- Privilege Escalation
+- Executed Commands
+- Root User Timeline
+- Root Command History
+- Authentication + sudo
+- Interactive Investigation
+
+Each dashboard was validated with:
+
+- Screenshots
+- CSV exports
+- Log exports
+
+---
+
+# Phase 8 – Threat Hunting
+
+Status: Complete ✅
+
+Threat hunting scenarios included:
+
+- Authentication monitoring
+- Privilege escalation
+- Root activity
+- sudo execution
+- Interactive investigation
+
+Example detection
+
+Rule ID:
+
+5402
+
+Description:
+
+Successful sudo to ROOT executed
+
+Investigation Workflow
+
+1. Alert generated by Wazuh
+
+2. Event reviewed
+
+3. Raw logs validated
+
+4. Loki queried
+
+5. Grafana visualized activity
+
+6. Findings documented
+
+---
+
+# Project Challenges
+
+The largest challenges included:
+
+- Hardware limitations
+- Docker compatibility
+- Certificate generation
+- Loki ingestion
+- Alloy configuration
+- Dashboard validation
+- Wazuh pipeline troubleshooting
+
+Each challenge required incremental testing and validation before proceeding.
+
+---
+
+# Current Status
+
+Component | Status
+--------- | ------
+Wazuh Manager | ✅ Operational
+Indexer | ✅ Operational
+Dashboard | ✅ Operational
+Grafana | ✅ Operational
+Loki | ✅ Operational
+Grafana Alloy | ✅ Operational
+Zeek | ✅ Operational
+Threat Hunting Dashboards | ✅ Operational
+
+---
+
+# Lessons Learned
+
+This project strengthened practical experience with:
+
+- Linux administration
+- SIEM deployment
+- Enterprise troubleshooting
+- Endpoint monitoring
+- Log aggregation
+- Dashboard development
+- Threat hunting
+- Documentation
+- GitHub project organization
+
+---
+
+# Future Improvements
+
+Planned enhancements include:
+
+- Sigma detection rules
+- Sysmon integration
+- Windows endpoint monitoring
+- Suricata IDS
+- SOAR automation
+- OSINT dashboards
+- Detection engineering
+- Automated alerting
+- Incident response playbooks
+
+---
+
+## Resource Monitoring
+
+The DigiPolice-SOC v2 environment includes automated health checks monitoring:
+
+- Service availability
+- Disk utilization
+- Memory utilization
+- CPU load
+- Recent security events
+
+The lab operates on constrained hardware, demonstrating SOC monitoring and optimization under limited resources.
+
+# Conclusion
+
+DigiPolice-SOC v2 successfully evolved from an experimental Wazuh deployment into a fully functional, enterprise-inspired Security Operations Center built on Kali Purple.
+
+The completed environment integrates Wazuh, Grafana, Loki, Grafana Alloy, and Zeek into a centralized monitoring platform capable of endpoint visibility, log aggregation, threat hunting, and incident investigation.
+
+Beyond the final implementation, this project demonstrates persistence, structured troubleshooting, and the ability to adapt deployment strategies in response to hardware constraints while maintaining project objectives.

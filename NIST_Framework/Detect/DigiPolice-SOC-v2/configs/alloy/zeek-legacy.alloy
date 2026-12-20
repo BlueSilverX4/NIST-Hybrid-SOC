@@ -1,0 +1,14 @@
+// =============================================================================
+// DigiPolice-SOC v2
+// Legacy Zeek Pipeline
+//
+// Status:
+//   Archived
+//
+// Purpose:
+//   Original Alloy pipeline used to ingest Zeek network logs into Loki.
+//
+// Note:
+//   The active DigiPolice-SOC v2 pipeline now uses Wazuh alerts and
+//   Linux system logs as the primary telemetry source.
+// =============================================================================

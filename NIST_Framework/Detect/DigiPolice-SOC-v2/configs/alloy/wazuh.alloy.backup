@@ -1,0 +1,57 @@
+//////////////////////////////////////////////////////////////////////
+// DigiPolice-SOC v2
+// Wazuh Alert Collection
+//
+// Purpose:
+//   Collect Wazuh JSON alerts and forward them to Loki.
+//
+// Author:
+//   Brandon Gregg
+//////////////////////////////////////////////////////////////////////
+
+local.file_match "wazuh_logs" {
+  path_targets = [{
+    __address__ = "localhost",
+    __path__    = "/var/ossec/logs/alerts/alerts.json",
+    job         = "wazuh",
+  }]
+}
+
+loki.source.file "wazuh_tail" {
+  targets    = local.file_match.wazuh_logs.targets
+  forward_to = [loki.process.wazuh_pipeline.receiver]
+}
+
+loki.process "wazuh_pipeline" {
+
+  stage.json {
+    expressions = {
+      timestamp        = "timestamp",
+      agent_id         = "agent.id",
+      agent_name       = "agent.name",
+      manager          = "manager.name",
+      rule_id          = "rule.id",
+      rule_level       = "rule.level",
+      rule_description = "rule.description",
+      decoder          = "decoder.name",
+      location         = "location",
+      srcuser          = "data.srcuser",
+      dstuser          = "data.dstuser",
+      command          = "data.command",
+      full_log         = "full_log",
+    }
+  }
+
+  stage.labels {
+    values = {
+      agent_name = "agent_name",
+      rule_id    = "rule_id",
+      rule_level = "rule_level",
+      decoder    = "decoder",
+    }
+  }
+
+  forward_to = [
+    loki.write.local_loki.receiver,
+  ]
+}

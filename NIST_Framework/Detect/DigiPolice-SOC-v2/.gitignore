@@ -1,0 +1,32 @@
+# Wazuh upstream repo
+wazuh-docker/.git/
+
+# Secrets / certificates
+*.pem
+*.key
+*.crt
+*.p12
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Logs
+logs/*
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime data
+data-alloy/
+configs/alloy/data-alloy/
+
+# Logs
+logs/*.txt
+logs/*.csv

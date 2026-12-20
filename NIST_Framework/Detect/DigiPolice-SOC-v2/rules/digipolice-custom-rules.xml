@@ -1,0 +1,23 @@
+<group name="digipolice,custom,sudo,">
+
+  <!-- DigiPolice-SOC v2 Custom Privilege Escalation Detection -->
+
+  <rule id="100001" level="7">
+    <if_sid>5402</if_sid>
+    <description>
+      DigiPolice: Privileged root command execution detected
+    </description>
+
+    <group>
+      privilege_escalation,
+      sudo_activity,
+      authentication_success
+    </group>
+
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+
+  </rule>
+
+</group>
